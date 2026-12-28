@@ -1,6 +1,8 @@
 import { test, expect } from './support/lab.js';
 import { experiments } from './support/manifest.js';
 
+const short = (e) => `/${e.slug}/`; // the address we share
+
 test.describe('gallery', () => {
   test('lists exactly the experiments in the manifest', async ({ page, lab }) => {
     await lab.open('/');
@@ -10,10 +12,10 @@ test.describe('gallery', () => {
     await expect(cards).toHaveCount(experiments.length);
 
     const hrefs = await cards.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    expect(hrefs.sort()).toEqual(experiments.map((e) => e.path).sort());
+    expect(hrefs.sort()).toEqual(experiments.map(short).sort());
 
     for (const exp of experiments) {
-      const card = cards.filter({ has: page.locator(`a[href="${exp.path}"]`) });
+      const card = cards.filter({ has: page.locator(`a[href="${short(exp)}"]`) });
       await expect(card.locator('h2')).toHaveText(exp.title);
     }
   });
@@ -27,8 +29,8 @@ test.describe('gallery', () => {
   test('every card link opens its experiment', async ({ page, lab }) => {
     for (const exp of experiments) {
       await lab.open('/');
-      await page.locator(`a[href="${exp.path}"]`).click();
-      await expect(page).toHaveURL(new RegExp(`${exp.path}$`));
+      await page.locator(`a[href="${short(exp)}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`${short(exp)}$`));
       await lab.waitReady(['1']);
     }
   });
