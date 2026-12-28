@@ -18,7 +18,7 @@ Status: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked
 | Vercel project linked to the repo, preview per branch | Lead (owner approved) | ✅ |
 | Preview-check tool (`npm run preview:check`) + Protection Bypass for Automation (owner approved) | Lead | ✅ |
 
-## Live: https://daniyal857.github.io/motionsite-experiments/
+## Live: https://daniyal857.github.io/lab/
 Published 2026-12-24, reviewed by QA and the Designer.
 
 | Item | Status |

@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { readdirSync, existsSync } from 'node:fs';
+import { readdirSync, existsSync, cpSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // Every folder in experiments/ with an index.html becomes its own page.
@@ -10,7 +10,7 @@ for (const slug of readdirSync(resolve(root, 'experiments'))) {
   if (existsSync(page)) input[slug] = page;
 }
 
-// GitHub Pages serves the site under /motionsite-experiments/; Vercel and local dev at /.
+// GitHub Pages serves the site under /lab/; Vercel and local dev at /.
 const base = process.env.BASE_PATH ?? '/';
 
 // Credit on every page (author meta), injected at build time.
@@ -21,7 +21,7 @@ const credit = {
 };
 
 // Link previews (X, Teams, Slack…): they need absolute URLs, so they always point at the public site.
-const SITE = 'https://daniyal857.github.io/motionsite-experiments/';
+const SITE = 'https://daniyal857.github.io/lab/';
 const linkPreview = {
   name: 'link-preview',
   transformIndexHtml(html, ctx) {
@@ -31,7 +31,7 @@ const linkPreview = {
     const title = html.match(/<title>(.*?)<\/title>/)[1].replace(' · Motionsite Experiments', ' by Daniyal Khan');
     const text = html.match(/<meta name="description" content="(.*?)"/)?.[1] ?? '';
     const tags = [
-      ['property', 'og:url', SITE + (slug && `experiments/${slug}/`)],
+      ['property', 'og:url', SITE + (slug && `${slug}/`)],
       ['property', 'og:image', SITE + pic],
       ['property', 'og:image:width', '1200'],
       ['property', 'og:image:height', '630'],
@@ -43,9 +43,18 @@ const linkPreview = {
   },
 };
 
+// Short addresses: every experiment is also served at /<slug>/, which is the one we share.
+const shortLinks = {
+  name: 'short-links',
+  apply: 'build',
+  writeBundle({ dir }) {
+    for (const slug of Object.keys(input)) if (slug !== 'main') cpSync(resolve(dir, 'experiments', slug, 'index.html'), resolve(dir, slug, 'index.html'));
+  },
+};
+
 export default defineConfig({
   base,
-  plugins: [credit, linkPreview],
+  plugins: [credit, linkPreview, shortLinks],
   build: {
     target: 'es2022',
     // three/webgpu alone is ~900 kB raw (~255 kB gzip). Budget: 300 kB gzip per page (checked by QA).
