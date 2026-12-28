@@ -1,5 +1,7 @@
 import './lab.css';
 import { flags, lab, FULL_MOTION_KEY } from './hooks.js';
+import { mountMeter } from './meter.js';
+import { mountTry } from './try.js';
 
 /**
  * Standard experiment chrome (docs/design/lab-visual-language.md §5):
@@ -12,13 +14,19 @@ export function mountChrome({ title }) {
   const bar = document.createElement('header');
   bar.className = 'lab-bar';
   bar.innerHTML = `
-    <a class="lab-back" href="${import.meta.env.BASE_URL}"><span aria-hidden="true">←</span> <span class="lab-back-text">Gallery</span></a>
-    <h1 class="lab-title"></h1>
-    <a class="lab-credit" href="https://github.com/Daniyal857" rel="author noopener">by Daniyal Khan</a>
-    <button class="lab-btn" type="button" aria-haspopup="dialog" aria-controls="lab-theory">Theory</button>`;
+    <div class="lab-group">
+      <a class="lab-back" href="${import.meta.env.BASE_URL}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.800 3.500 5.300 8l4.500 4.500"/></svg><span class="lab-back-text">Gallery</span></a>
+      <h1 class="lab-title"></h1>
+    </div>
+    <div class="lab-group lab-tools">
+      <a class="lab-credit" href="https://github.com/Daniyal857" rel="author noopener">by Daniyal Khan</a>
+      <button class="lab-btn" type="button" aria-haspopup="dialog" aria-controls="lab-theory">Theory</button>
+    </div>`;
   bar.querySelector('.lab-title').textContent = title;
   document.body.prepend(bar);
+  mountMeter();
   const openBtn = bar.querySelector('.lab-btn');
+  const tries = mountTry(bar, openBtn);
 
   const scrim = document.createElement('div');
   scrim.className = 'lab-scrim';
@@ -47,6 +55,7 @@ export function mountChrome({ title }) {
   const focusables = () =>
     [...drawer.querySelectorAll('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])')];
   const open = () => {
+    tries.close();
     root.classList.add('lab-open');
     closeBtn.focus();
   };
@@ -94,19 +103,35 @@ export function mountChrome({ title }) {
 
   document.documentElement.classList.toggle('lab-reduced', flags.reducedMotion);
   if (flags.reducedMotion) {
-    const note = document.createElement('p');
-    note.className = 'lab-note';
-    note.innerHTML = 'Reduced motion is on — showing a calmer version. <a href="#">Play full version</a>';
-    note.querySelector('a').addEventListener('click', (e) => {
-      e.preventDefault();
-      try {
-        sessionStorage.setItem(FULL_MOTION_KEY, '1');
-      } catch {
-        /* storage blocked: nothing to persist */
-      }
-      location.reload();
-    });
+    const say = (className) => {
+      const p = document.createElement('p');
+      p.className = className;
+      p.innerHTML = 'Reduced motion is on: this is a calmer version. <a href="#">Play full version</a>';
+      p.querySelector('a').addEventListener('click', (e) => {
+        e.preventDefault();
+        try {
+          sessionStorage.setItem(FULL_MOTION_KEY, '1');
+        } catch {
+          /* storage blocked: nothing to persist */
+        }
+        location.reload();
+      });
+      return p;
+    };
+    // The note is short-lived and never in the way; the same words stay in the drawer for good.
+    drawer.querySelector('.lab-theory-head').after(say('lab-calm'));
+    const note = say('lab-note');
+    const away = document.createElement('button');
+    away.type = 'button';
+    away.setAttribute('aria-label', 'Close this note');
+    away.textContent = '×';
+    away.addEventListener('click', () => (note.remove(), openBtn.focus()));
+    note.append(away);
     document.body.append(note);
+    if (!flags.freeze) {
+      const leave = () => (note.matches(':hover, :focus-within') ? setTimeout(leave, 2000) : note.remove());
+      setTimeout(leave, 9000);
+    }
   }
 }
 

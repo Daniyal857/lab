@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Break the Ice · Motionsite Experiments</title>
+    <meta name="description" content="A website hero behind a frosted window: melt the ice with your hand, and watch it grow back in ferns." />
+  </head>
+  <body>
+    <main class="lab-stage" id="stage"></main>
+    <section class="hero" aria-label="Hero">
+      <div class="words" id="words">
+        <h2>Break the ice.</h2>
+        <p>Put your hand on the glass.</p>
+        <div><button class="cta" id="breathe" type="button">Breathe on it</button></div>
+      </div>
+    </section>
+    <div class="pane" id="pane" role="group" tabindex="0" aria-label="Frosted window. Arrow keys move a warm hand, Space breathes on the glass, K knocks on it."></div>
+    <template id="try">
+      <ul>
+        <li data-show="wipe"><b>Wipe the ice</b> <span>Move your hand over the glass.</span></li>
+        <li data-show="breathe"><b>Breathe on it</b> <span><i class="by-touch">Press</i><i class="by-mouse">Click</i> and hold still.</span></li>
+        <li data-show="write"><b>Write in the fog</b> <span>After a breath, draw with your <i class="by-touch">finger</i><i class="by-mouse">cursor</i>.</span></li>
+        <li data-show="knock"><b>Knock</b> <span><i class="by-touch">Tap</i><i class="by-mouse">Click</i> twice; frost falls off.</span></li>
+        <li data-show="car"><b>Hail a car</b> <span>Sweep fast along the bottom.</span></li>
+        <li data-show="sky"><b>Do nothing</b> <span>Wait a while and watch the sky.</span></li>
+      </ul>
+      <p class="keys">Keyboard: Tab to the window, then <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> wipe, <kbd>Space</kbd> breathe, <kbd>K</kbd> knock. <kbd>P</kbd> pause, <kbd>T</kbd> theory.</p>
+    </template>
+    <template id="theory">
+      <h2>1. Ice that knows its own history</h2>
+      <p>
+        Frost on a window grows as ferns: a stem races ahead, barbs leave it at a steep angle, and each barb grows
+        finer barbs. We draw those ferns once, and store two numbers for every point: how thick the ice is, and
+        <em>when</em> that point froze. Growing the whole window is then just raising one number, and the ferns
+        appear in the order they really would.
+      </p>
+      <h2>2. A window with a memory</h2>
+      <p>
+        A coarse grid remembers how frozen, how wet and how warm each patch of glass is. Your hand adds warmth; warm
+        patches lose ice and turn wet; cold ones freeze again, faster next to ice that is already there. When enough
+        has melted, beads form and hold on. Where two touch they become one, and a bead that grows too heavy lets go: it
+        runs in fits and starts, follows older wet tracks, and leaves a clear line with tiny beads in it.
+      </p>
+      <h2>3. Seeing through it</h2>
+      <p>
+        The street outside is drawn first, with its lamps out of focus, and kept at several levels of blur. Clear glass
+        shows the sharp picture. Ice shows a very blurred one, bent by the slope of the crystals, which is why ferns
+        glow in the colour of the lamp behind them. Each drop is a tiny lens that turns the street upside down.
+      </p>
+      <h2>4. Breath, and writing in it</h2>
+      <p>
+        A breath has stages: the street dims a little, fog settles in a wandering cloud, the ice beneath gives way, and
+        the water runs. Fog is one more number on the grid. Where there is fog, your fingertip stops melting and wipes
+        a thin line instead, so you can write. Ice only returns once the fog has lifted.
+      </p>
+      <h2>5. The street</h2>
+      <p>
+        Everything outside is drawn from formulas: houses with windows that go on and off, snow in three depths, a wet
+        road, someone walking home. A passing car is two soft discs of light, and because the ice shows a blurred copy
+        of the street, the frost lights up by itself as the car goes by.
+      </p>
+      <h2>6. Warm words</h2>
+      <p>
+        The headline gives off heat, so ice never grows over it. Behind the letters the lamps melt into a soft glow
+        and their brightness is capped, so the words stay easy to read whatever you do to the window.
+      </p>
+      <h2>Inspired by</h2>
+      <p>
+        Two studies by Luis Bizarro, <a href="https://webgpu.toys/labradorite/" target="_blank" rel="noopener">Labradorite</a> and
+        <a href="https://webgpu.toys/quartz/" target="_blank" rel="noopener">Quartz</a>: light caught inside a crystal. Everything here, code and pictures, is our own work; the spark came from them. Thank you.
+      </p>
+    </template>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

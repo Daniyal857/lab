@@ -10,7 +10,7 @@ const metas = Object.values(import.meta.glob('/experiments/*/meta.json', { eager
   .sort((a, b) => b.date.localeCompare(a.date));
 
 export const manifest = metas;
-const BASE = import.meta.env.BASE_URL; // '/' on Vercel/dev, '/lab/' on GitHub Pages
+const BASE = import.meta.env.BASE_URL; // '/' on Vercel/dev, the site's folder on GitHub Pages
 window.__labManifest = metas.map((m) => ({ slug: m.slug, path: `${BASE}experiments/${m.slug}/` }));
 
 // Tag colour families (docs/design/lab-visual-language.md §4); max 4 tags per card.

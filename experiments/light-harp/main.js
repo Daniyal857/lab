@@ -5,6 +5,8 @@ import { boot } from '../../src/lab/renderer.js';
 import { startLoop } from '../../src/lab/clock.js';
 import { mountChrome, showNoGL } from '../../src/lab/chrome.js';
 import { createSound } from '../../src/lab/sound.js';
+import { createCursor } from '../../src/lab/cursor.js';
+import { gesture } from '../../src/lab/try.js';
 import { voices, guards, noteHz } from './sound.js';
 import { createLight } from './light.js';
 import { ANGLES, makeStrings, layoutStrings, locate, countFor, pluck, stepStrings } from './strings.js';
@@ -216,7 +218,7 @@ else {
     const q = at(e);
     const last = hands.get(e.pointerId);
     if (last && last.x === q.x && last.y === q.y) return; // browsers send one empty move after loading
-    const busy = document.documentElement.classList.contains('lab-open') || e.target.closest?.('.lab-bar');
+    const busy = document.documentElement.classList.contains('lab-open') || e.target.closest?.('.lab-bar, .lab-meter, .lab-try-card');
     if (last && !busy) {
       if (Math.hypot(q.x - last.x, q.y - last.y) > 0.002) touched = true;
       strum(last, q);
@@ -275,6 +277,21 @@ else {
   });
   harp.addEventListener('blur', () => (chosen = -1));
 
+  // A plectrum of light: it stretches with speed, and gathers when you hold still.
+  createCursor({
+    area: harp,
+    className: 'pick',
+    html: '<i class="halo"></i><i class="core"></i>',
+    update(el, s) {
+      const quick = Math.min(1, s.speed / 1800);
+      const calm = Math.min(1, Math.max(0, s.still - 0.2) / 0.6);
+      const turn = Math.atan2(s.vy, s.vx).toFixed(3);
+      el.children[0].style.transform = `translate(-50%, -50%) rotate(${turn}rad) scale(${(1 + quick * 1.2 + s.squash * 0.3).toFixed(3)}, ${(1 - quick * 0.35 + s.squash * 0.3).toFixed(3)})`;
+      el.children[0].style.opacity = (0.5 + calm * 0.4).toFixed(3);
+      el.children[1].style.transform = `translate(-50%, -50%) rotate(${turn}rad) scale(${(1 + quick * 1.5 - s.squash * 0.3).toFixed(3)}, ${(1 - quick * 0.3 - s.squash * 0.3).toFixed(3)})`;
+    },
+  });
+
   // --- Choices in the Theory panel ---
   const paint = (now) => {
     const P = COLOURS[choice.colour];
@@ -305,6 +322,7 @@ else {
   lab.pluck = (i, d = 0.04, p = 0.45) => ring(strings[i], p, d);
   lab.strings = () => strings.map((s) => ({ last: s.last, energy: s.energy, env: s.env[0], x: s.from[0] + (s.dir[0] / s.dir[1]) * (0.5 - s.from[1]) })); // x where it crosses mid-height
   lab.harp = () => ({ ...choice, chosen, touched, ghost: !!ghost, queued: auto.length });
+  lab.show = { strum: () => gesture((e) => [0.12 + 0.76 * (e < 0.5 ? e * 2 : 2 - e * 2), 0.62], 3), pluck: () => lab.pluck(Math.floor(strings.length * 0.35), 0.05) };
   await startLoop(renderer, frame);
   setReady(backend);
 }

@@ -17,6 +17,14 @@
     </section>
     <div class="harp" id="harp" role="group" tabindex="0" aria-label="Light harp"></div>
 
+    <template id="try">
+      <ul>
+        <li data-show="strum"><b>Strum</b> <span>Move across the strings.</span></li>
+        <li data-show="pluck"><b>Pluck</b> <span><i class="by-touch">Tap</i><i class="by-mouse">Click</i> a blade of light.</span></li>
+        <li><b>Change its colours</b> <span>Open Theory and pick a palette.</span></li>
+      </ul>
+      <p class="keys">Keyboard: Tab to the harp, <kbd>←</kbd> <kbd>→</kbd> choose, <kbd>Space</kbd> pluck, <kbd>Shift</kbd> + arrow strum. <kbd>P</kbd> pause, <kbd>T</kbd> theory.</p>
+    </template>
     <template id="theory">
       <form class="choices">
         <fieldset>
@@ -73,11 +81,9 @@
         The page tells the shader where the text sits. Light dims there, and its brightness is capped, so the headline
         keeps its contrast even in the middle of a full sweep. The light swells and fades slowly rather than flashing.
       </p>
-      <h2>Controls</h2>
+      <h2>Inspired by</h2>
       <p>
-        Move across the strings to strum, tap a blade to pluck it. With the keyboard: Tab to the harp, <code>←</code>
-        <code>→</code> choose a string, <code>Space</code> plucks, <code>Shift</code> + arrow strums. <code>P</code>
-        pauses, <code>T</code> opens this panel.
+        The light on the <a href="https://www.raycast.com/" target="_blank" rel="noopener">Raycast</a> home page. Everything here, code and pictures, is our own work; the spark came from them. Thank you.
       </p>
     </template>
     <script type="module" src="./main.js"></script>
