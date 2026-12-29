@@ -28,7 +28,7 @@ test('visitors of the public site or any other address never see it, unless they
   }
 });
 
-for (const [slug, moments] of [['light-harp', ['Still', 'Moving']], ['break-the-ice', ['Breathing', 'Writing in fog']]]) {
+for (const [slug, moments] of [['light-harp', ['Still', 'Moving']], ['break-the-ice', ['Breathing', 'Writing in fog']], ['overgrown', ['Rain', 'Bloom']]]) {
   test(`${slug}: the speed test plays by itself and gives a result for each moment`, async ({ page, lab, context }) => {
     test.setTimeout(120_000);
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);

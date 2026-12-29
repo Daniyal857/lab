@@ -131,9 +131,10 @@ function builder(ctx, out, t0, pitch) {
   return k;
 }
 
-export function createSound({ voices, accent, guards = {}, maxVoices = MAX_VOICES }) {
+export function createSound({ voices, accent, guards = {}, maxVoices = MAX_VOICES, bed = null, volume = 1 }) {
   let ctx = null;
   let master = null;
+  let air = null; // a continuous background, if the experiment has one: bed(ctx, out) → { set(state), send }
   let live = []; // one-shots now playing: { bus, until, long }
   const loops = {};
   const lastAt = {};
@@ -162,7 +163,7 @@ export function createSound({ voices, accent, guards = {}, maxVoices = MAX_VOICE
   const level = () => {
     if (!ctx) return;
     const ducked = document.documentElement.classList.contains('lab-open') ? 0.5 : 1;
-    master.gain.setTargetAtTime(S.enabled ? MASTER * ducked : 0, ctx.currentTime, 0.04);
+    master.gain.setTargetAtTime(S.enabled ? MASTER * volume * ducked : 0, ctx.currentTime, 0.04);
   };
 
   // Call from user gestures only. Also recovers from iOS "interrupted" (a call, Siri, app switch).
@@ -187,6 +188,7 @@ export function createSound({ voices, accent, guards = {}, maxVoices = MAX_VOICE
       comp.attack.value = 0.003;
       comp.release.value = 0.15;
       master.connect(comp).connect(ctx.destination);
+      air = bed?.(ctx, master) ?? null;
       level();
     }
     if (ctx.state !== 'running') {
@@ -225,6 +227,13 @@ export function createSound({ voices, accent, guards = {}, maxVoices = MAX_VOICE
       pan.pan.value = Math.max(-0.5, Math.min(0.5, x * 0.5));
       bus.connect(pan).connect(master);
     } else bus.connect(master);
+    // Some sounds are further away: more of them comes back from the room.
+    let away = null;
+    if (opts.wet && air?.send) {
+      away = ctx.createGain();
+      away.gain.value = opts.wet;
+      bus.connect(away).connect(air.send);
+    }
     const k = builder(ctx, bus, now + 0.005, tuned ? 1 : 0.97 + Math.random() * 0.06);
     voices[name](k, opts);
     const v = {
@@ -237,7 +246,7 @@ export function createSound({ voices, accent, guards = {}, maxVoices = MAX_VOICE
       },
     };
     live.push(v);
-    setTimeout(() => (pan ?? bus).disconnect(), k.end * 1000 + 400);
+    setTimeout(() => ((pan ?? bus).disconnect(), away?.disconnect()), k.end * 1000 + 400);
     S.count++;
     meter(k.end);
     return v;
@@ -277,6 +286,9 @@ export function createSound({ voices, accent, guards = {}, maxVoices = MAX_VOICE
     L.g.gain.setTargetAtTime(0, now + 0.3, 0.1);
     if (gain > 0.03 && !tone) meter(0.15);
   };
+
+  /** Every frame, for an experiment with a bed. Returns what the bed returns. */
+  S.air = (state) => (usable() && ctx.state === 'running' ? (air?.set(state) ?? null) : null);
 
   /** Test hook: render a voice offline and report its peak and length. */
   S.measure = async (name, opts = {}) => {

@@ -17,9 +17,9 @@ export function mountChrome({ title }) {
     <div class="lab-group">
       <a class="lab-back" href="${import.meta.env.BASE_URL}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.800 3.500 5.300 8l4.500 4.500"/></svg><span class="lab-back-text">Gallery</span></a>
       <h1 class="lab-title"></h1>
+      <a class="lab-credit" href="https://github.com/Daniyal857" rel="author noopener">by Daniyal Khan</a>
     </div>
     <div class="lab-group lab-tools">
-      <a class="lab-credit" href="https://github.com/Daniyal857" rel="author noopener">by Daniyal Khan</a>
       <button class="lab-btn" type="button" aria-haspopup="dialog" aria-controls="lab-theory">Theory</button>
     </div>`;
   bar.querySelector('.lab-title').textContent = title;
@@ -102,6 +102,7 @@ export function mountChrome({ title }) {
   }
 
   document.documentElement.classList.toggle('lab-reduced', flags.reducedMotion);
+  document.documentElement.classList.toggle('lab-held', flags.freeze); // a held picture has no entrance
   if (flags.reducedMotion) {
     const say = (className) => {
       const p = document.createElement('p');

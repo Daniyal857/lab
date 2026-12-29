@@ -4,7 +4,7 @@ import { test, expect } from './support/lab.js';
 const opener = (page) => page.getByRole('button', { name: 'Try this' });
 const card = (page) => page.getByRole('region', { name: 'Things to try' });
 
-for (const slug of ['break-the-ice', 'light-harp']) {
+for (const slug of ['break-the-ice', 'overgrown', 'light-harp']) {
   test(`${slug}: the card opens, every "Show me" does something, and Esc closes it`, async ({ page, lab }) => {
     await lab.open(`/experiments/${slug}/`, 'webgl');
     await expect(card(page)).toBeHidden();

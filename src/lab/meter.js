@@ -17,7 +17,7 @@ export function mountMeter() {
   chip.setAttribute('aria-expanded', 'false');
   chip.setAttribute('aria-label', 'Frame rate');
   chip.textContent = '… fps';
-  bar.querySelector('.lab-credit')?.after(chip);
+  bar.querySelector('.lab-tools').prepend(chip);
 
   const panel = document.createElement('section');
   panel.className = 'lab-meter';

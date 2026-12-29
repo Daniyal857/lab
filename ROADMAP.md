@@ -19,7 +19,7 @@ Status: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked
 | Preview-check tool (`npm run preview:check`) + Protection Bypass for Automation (owner approved) | Lead | ✅ |
 
 ## Live: https://daniyal857.github.io/lab/
-Published 2026-12-24 (Break the Ice: 2026-12-29), reviewed by QA and the Designer.
+Published 2026-12-24 (Break the Ice: 2026-12-29, Overgrown: 2026-12-31), reviewed by QA and the Designer.
 
 | Item | Status |
 |------|--------|

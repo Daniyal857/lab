@@ -31,7 +31,7 @@ for (const exp of experiments) {
 }
 
 // The calm-version note: it can be closed, covers no control on a phone, and its link stays in the Theory drawer.
-for (const slug of ['break-the-ice', 'light-harp']) test(`${slug}: the reduced-motion note is never in the way`, async ({ page }) => {
+for (const slug of ['break-the-ice', 'light-harp', 'overgrown']) test(`${slug}: the reduced-motion note is never in the way`, async ({ page }) => {
   for (const [width, height] of [[390, 664], [844, 390]]) {
     await page.setViewportSize({ width, height });
     await page.goto(`/experiments/${slug}/?webgl&freeze&t=1&motion=reduce`);

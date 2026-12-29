@@ -26,7 +26,7 @@ test('test pages (?freeze, ?t) never show the loader', async ({ page }) => {
   await expect(page.locator('.lab-loader')).toHaveCount(0);
 });
 
-const OWN = { 'break-the-ice': '#pane', 'light-harp': '#harp' };
+const OWN = { 'break-the-ice': '#pane', overgrown: '#plot', 'light-harp': '#harp' };
 for (const [slug, area] of Object.entries(OWN)) {
   test(`${slug}: own cursor over the scene, the usual one over buttons and the bar`, async ({ page, lab }) => {
     await lab.open(`/experiments/${slug}/`, 'webgl&motion=full');
@@ -54,7 +54,7 @@ for (const [slug, area] of Object.entries(OWN)) {
 
 test('when a file is missing, the loader says so and offers a reload', async ({ page }) => {
   await page.route('**/assets/*.js', (route) => route.fulfill({ status: 404, body: '' }));
-  await page.goto('/experiments/break-the-ice/?webgl');
+  await page.goto('/experiments/overgrown/?webgl');
   await expect(page.getByRole('button', { name: /Reload/ })).toBeVisible();
 });
 

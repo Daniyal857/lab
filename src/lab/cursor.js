@@ -57,7 +57,10 @@ export function createCursor({ area, html, className, update }) {
   }, { passive: true });
   addEventListener('pointerdown', (e) => e.pointerType === 'mouse' && (s.down = true));
   addEventListener('pointerup', () => (s.down = false));
+  // However the mouse leaves: over the edge, into another window, or behind a screenshot tool.
   document.documentElement.addEventListener('pointerleave', () => show(false));
+  addEventListener('mouseout', (e) => !e.relatedTarget && show(false));
+  addEventListener('blur', () => show(false));
   new MutationObserver(() => document.documentElement.classList.contains('lab-open') && show(false)).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   return el;
 }
